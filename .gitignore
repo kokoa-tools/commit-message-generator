@@ -1,0 +1,20 @@
+# Binary
+cmg
+
+# Credentials (never commit API keys)
+.commit-generator/config.json
+
+# Go build artifacts
+*.exe
+*.test
+*.out
+
+# macOS
+.DS_Store
+
+# oh-my-claudecode
+.omc
+
+# bkit
+docs/.bkit-memory.json
+docs/.pdca-status.json
