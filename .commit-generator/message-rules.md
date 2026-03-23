@@ -8,7 +8,7 @@ type: msg
 
 ## Allowed Types
 
-feat, fix, docs, chore, design, test
+feat, fix, docs, chore, test, design
 
 ## Subject Line
 

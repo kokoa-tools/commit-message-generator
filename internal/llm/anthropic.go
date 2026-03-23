@@ -22,8 +22,8 @@ func NewAnthropicProvider(apiKey, model string) *AnthropicProvider {
 
 func (p *AnthropicProvider) Name() string { return "anthropic" }
 
-func (p *AnthropicProvider) Generate(diff, rules string) (string, error) {
-	prompt := BuildPrompt(diff, rules)
+func (p *AnthropicProvider) Generate(diff, rules string, generateBody bool) (string, error) {
+	prompt := BuildPrompt(diff, rules, generateBody)
 
 	body := map[string]any{
 		"model":      p.model,

@@ -20,8 +20,8 @@ func NewCLIProvider(name, command string, args []string) *CLIProvider {
 
 func (p *CLIProvider) Name() string { return p.name }
 
-func (p *CLIProvider) Generate(diff, rules string) (string, error) {
-	prompt := BuildPrompt(diff, rules)
+func (p *CLIProvider) Generate(diff, rules string, generateBody bool) (string, error) {
+	prompt := BuildPrompt(diff, rules, generateBody)
 
 	// Build args: configured args + the prompt as the last argument
 	args := append(p.args, prompt)

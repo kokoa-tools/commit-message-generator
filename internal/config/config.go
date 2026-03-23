@@ -34,6 +34,7 @@ type Config struct {
 	Model        string   `json:"model,omitempty"`
 	MaxDiffBytes int      `json:"max_diff_bytes,omitempty"`
 	MaxDiffLines int      `json:"max_diff_lines,omitempty"`
+	GenerateBody bool     `json:"generate_body"`
 }
 
 func (c *Config) SetDefaults() {

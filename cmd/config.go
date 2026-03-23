@@ -90,8 +90,17 @@ func runConfigSet(_ *cobra.Command, args []string) error {
 			return fmt.Errorf("max_diff_lines must be a positive integer")
 		}
 		cfg.MaxDiffLines = n
+	case "generate_body":
+		switch strings.ToLower(value) {
+		case "true", "yes", "1":
+			cfg.GenerateBody = true
+		case "false", "no", "0":
+			cfg.GenerateBody = false
+		default:
+			return fmt.Errorf("generate_body must be true or false")
+		}
 	default:
-		return fmt.Errorf("unknown config key %q — valid keys: provider, cli_command, cli_args, api_key, model, max_diff_bytes, max_diff_lines", key)
+		return fmt.Errorf("unknown config key %q — valid keys: provider, cli_command, cli_args, api_key, model, max_diff_bytes, max_diff_lines, generate_body", key)
 	}
 
 	if err := config.Save(cfg); err != nil {

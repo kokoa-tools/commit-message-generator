@@ -111,10 +111,16 @@ func runGenerate(_ *cobra.Command, _ []string) error {
 	}
 	fmt.Fprintf(os.Stderr, "Generating commit message via %s...\n", provider.Name())
 
-	message, err := provider.Generate(diffResult.Diff, rules)
+	raw, err := provider.Generate(diffResult.Diff, rules, cfg.GenerateBody)
 	if err != nil {
 		return err
 	}
+
+	msg, err := llm.ParseStructuredOutput(raw)
+	if err != nil {
+		return err
+	}
+	message := msg.Format()
 
 	// Display the generated message
 	fmt.Fprintln(os.Stderr, "\n"+strings.Repeat("─", 60))

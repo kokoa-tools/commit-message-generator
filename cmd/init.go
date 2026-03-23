@@ -127,6 +127,12 @@ func runInit(_ *cobra.Command, _ []string) error {
 		}
 	}
 
+	// Commit message body
+	fmt.Println()
+	fmt.Print("Generate detailed commit body in addition to the subject line? [Y/n] ")
+	bodyAnswer := strings.TrimSpace(strings.ToLower(readLine()))
+	cfg.GenerateBody = bodyAnswer == "" || bodyAnswer == "y" || bodyAnswer == "yes"
+
 	if err := config.Save(cfg); err != nil {
 		return fmt.Errorf("failed to save config: %w", err)
 	}

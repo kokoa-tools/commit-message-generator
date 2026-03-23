@@ -22,15 +22,16 @@ func NewOpenAIProvider(apiKey, model string) *OpenAIProvider {
 
 func (p *OpenAIProvider) Name() string { return "openai" }
 
-func (p *OpenAIProvider) Generate(diff, rules string) (string, error) {
-	prompt := BuildPrompt(diff, rules)
+func (p *OpenAIProvider) Generate(diff, rules string, generateBody bool) (string, error) {
+	prompt := BuildPrompt(diff, rules, generateBody)
 
 	body := map[string]any{
 		"model": p.model,
 		"messages": []map[string]string{
 			{"role": "user", "content": prompt},
 		},
-		"max_tokens": 1024,
+		"max_tokens":      1024,
+		"response_format": map[string]string{"type": "json_object"},
 	}
 
 	payload, err := json.Marshal(body)
