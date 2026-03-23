@@ -67,6 +67,34 @@ func runGenerate(_ *cobra.Command, _ []string) error {
 		fmt.Fprintln(os.Stderr, "")
 	}
 
+	// Run pre-commit hooks before calling the LLM
+	fmt.Fprint(os.Stderr, "Running pre-commit hooks... ")
+	hookResult, err := git.RunPreCommitHook()
+	if err != nil {
+		return fmt.Errorf("unexpected error running pre-commit hook: %w", err)
+	}
+	if !hookResult.Exists {
+		fmt.Fprintln(os.Stderr, "none found, skipping.")
+	} else if hookResult.Passed {
+		fmt.Fprintln(os.Stderr, "passed.")
+		if hookResult.Output != "" {
+			fmt.Fprintln(os.Stderr, hookResult.Output)
+		}
+	} else {
+		fmt.Fprintln(os.Stderr, "FAILED.\n")
+		if hookResult.Output != "" {
+			fmt.Fprintln(os.Stderr, hookResult.Output)
+		}
+		fmt.Fprintln(os.Stderr, "")
+		if !flagForce {
+			fmt.Fprintln(os.Stderr, "Fix the above issues and re-stage your changes before committing.")
+			fmt.Fprintln(os.Stderr, "Use --force to skip this check and generate anyway.")
+			os.Exit(1)
+		}
+		fmt.Fprintln(os.Stderr, "⚠️  Continuing despite hook failure (--force).")
+	}
+	fmt.Fprintln(os.Stderr, "")
+
 	// Load rules
 	rules, err := config.LoadRules()
 	if err != nil {
