@@ -19,7 +19,7 @@ Generate high-quality git commit messages from staged changes using AI. `cmg` an
 ### From Source
 
 ```bash
-go install github.com/koajs/commit-message-generator@latest
+go install github.com/kokoa-tools/commit-message-generator@latest
 ```
 
 Requires Go 1.25 or later.
